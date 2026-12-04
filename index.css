@@ -1,0 +1,324 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================================================== */
+/* ASTROVISTA DESIGN SYSTEM & PALETTE                                         */
+/* Source: https://tweakcn.com/r/themes/cmlk6zefr000004lbe9jygsqc             */
+/* ========================================================================== */
+
+:root {
+  /* AstroVista Core Tokens (Source: tweakcn.com/r/themes/cmlk6zefr000004lbe9jygsqc) */
+  --background: oklch(0.9383 0.0042 236.4993);
+  --foreground: oklch(0.3211 0 0);
+  --card: oklch(1.0000 0 0);
+  --card-foreground: oklch(0.3211 0 0);
+  --popover: oklch(1.0000 0 0);
+  --popover-foreground: oklch(0.3211 0 0);
+  --primary: oklch(0.6420 0.1691 38.5815);
+  --primary-foreground: oklch(1.0000 0 0);
+  --secondary: oklch(0.4138 0.0846 259.8759);
+  --secondary-foreground: oklch(1.0000 0 0);
+  --muted: oklch(0.9846 0.0017 247.8389);
+  --muted-foreground: oklch(0.5510 0.0234 264.3637);
+  --accent: oklch(0.9119 0.0222 243.8174);
+  --accent-foreground: oklch(0.3791 0.1378 265.5222);
+  --destructive: oklch(0.6368 0.2078 25.3313);
+  --destructive-foreground: oklch(1.0000 0 0);
+  --border: oklch(0.8452 0 0);
+  --input: oklch(0.9700 0.0029 264.5420);
+  --ring: oklch(0.6397 0.1720 36.4421);
+  --chart-1: oklch(0.6693 0.0706 248.9230);
+  --chart-2: oklch(0.6678 0.1546 41.6200);
+  --chart-3: oklch(0.5957 0.1807 19.9763);
+  --chart-4: oklch(0.7859 0.1342 83.6986);
+  --chart-5: oklch(0.4227 0.0732 267.3899);
+  --radius: 0.5rem;
+
+  /* AstroVista Sidebar Specification */
+  --sidebar: oklch(0.9030 0.0046 258.3257);
+  --sidebar-dark: oklch(0.2393 0 0);
+  --sidebar-foreground: oklch(0.3211 0 0);
+  --sidebar-primary: oklch(0.6397 0.1720 36.4421);
+  --sidebar-primary-foreground: oklch(1.0000 0 0);
+  --sidebar-accent: oklch(0.9119 0.0222 243.8174);
+  --sidebar-accent-foreground: oklch(0.3791 0.1378 265.5222);
+  --sidebar-border: oklch(0.9276 0.0058 264.5313);
+  --sidebar-ring: oklch(0.6397 0.1720 36.4421);
+
+  /* Unified App Component Tokens */
+  --bg: var(--background);
+  --surface: var(--card);
+  --panel: var(--card);
+  --surface-card: var(--card);
+  --ink: var(--foreground);
+  --ink-dark: var(--foreground);
+  --ink-muted: var(--muted-foreground);
+  --ink-faint: var(--border);
+
+  --accent-hover: oklch(0.58 0.17 38.58);
+  --accent-2: var(--secondary);
+  --accent-3: var(--chart-1);
+  --success: oklch(0.68 0.15 145);
+  --danger: var(--destructive);
+  --warning: var(--chart-4);
+  --info: var(--chart-1);
+
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+  --shadow-glow: 0 0 14px rgba(203, 99, 55, 0.25);
+  --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+/* Dark mode overrides (AstroVista Dark Spec) */
+.dark, [data-mode="dark"] {
+  --background: oklch(0.2178 0 0);
+  --foreground: oklch(0.9219 0 0);
+  --card: oklch(0.2435 0 0);
+  --card-foreground: oklch(0.9219 0 0);
+  --popover: oklch(0.2435 0 0);
+  --popover-foreground: oklch(0.9219 0 0);
+  --primary: oklch(0.6420 0.1691 38.5815);
+  --primary-foreground: oklch(1.0000 0 0);
+  --secondary: oklch(0.3743 0.0726 258.5213);
+  --secondary-foreground: oklch(0.9219 0 0);
+  --muted: oklch(0.2850 0 0);
+  --muted-foreground: oklch(0.5999 0 0);
+  --accent: oklch(0.3380 0.0589 267.5867);
+  --accent-foreground: oklch(0.8823 0.0571 254.1284);
+  --destructive: oklch(0.6368 0.2078 25.3313);
+  --destructive-foreground: oklch(1.0000 0 0);
+  --border: oklch(0.3290 0 0);
+  --input: oklch(0.3092 0 0);
+  --ring: oklch(0.6397 0.1720 36.4421);
+  --chart-1: oklch(0.7124 0.0606 248.6896);
+  --chart-2: oklch(0.6678 0.1546 41.6200);
+  --chart-3: oklch(0.5957 0.1807 19.9763);
+  --chart-4: oklch(0.7859 0.1342 83.6986);
+  --chart-5: oklch(0.4227 0.0732 267.3899);
+
+  --sidebar: oklch(0.2393 0 0);
+  --sidebar-dark: oklch(0.2393 0 0);
+  --sidebar-foreground: oklch(0.9219 0 0);
+  --sidebar-primary: oklch(0.6397 0.1720 36.4421);
+  --sidebar-primary-foreground: oklch(1.0000 0 0);
+  --sidebar-accent: oklch(0.3380 0.0589 267.5867);
+  --sidebar-accent-foreground: oklch(0.8823 0.0571 254.1284);
+  --sidebar-border: oklch(0.3290 0 0);
+  --sidebar-ring: oklch(0.6397 0.1720 36.4421);
+
+  --bg: var(--background);
+  --surface: var(--card);
+  --panel: var(--card);
+  --surface-card: var(--card);
+  --ink: var(--foreground);
+  --ink-dark: var(--foreground);
+  --ink-muted: var(--muted-foreground);
+  --ink-faint: var(--border);
+  --accent-hover: oklch(0.58 0.17 38.58);
+  --accent-2: var(--secondary);
+  --accent-3: var(--chart-1);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-family);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.font-syne {
+  font-family: 'Syne', 'Outfit', sans-serif;
+}
+
+.font-geist-mono {
+  font-family: 'Fira Code', monospace;
+}
+
+/* Surface Panes & Cards */
+.pane {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.pane-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--card);
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+/* Technical Cards */
+.card-console {
+  background: var(--card);
+  border-left: 3px solid var(--primary);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.card-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.card-subtext {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--primary);
+  margin-top: 0.25rem;
+  font-weight: 600;
+}
+
+/* Buttons */
+button.action-btn {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid var(--primary);
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(203, 99, 55, 0.25);
+}
+
+button.action-btn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  box-shadow: 0 4px 10px rgba(203, 99, 55, 0.35);
+}
+
+button.action-outline-btn {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button.action-outline-btn:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Console Badge */
+.badge-console {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.25rem 0.6rem;
+  background: var(--muted);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.status-dot-console {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  display: inline-block;
+  box-shadow: 0 0 6px var(--primary);
+  border-radius: 50%;
+}
+
+/* Log & Schema items */
+.log-entry-console {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.log-tag-console {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.schema-item-console {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Form Controls */
+select, input {
+  background-color: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+select:focus, input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(203, 99, 55, 0.2);
+}
+
+/* Scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

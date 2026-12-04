@@ -1,0 +1,32 @@
+{
+  "framework": "CSA-AISMM x CMMI v3.0",
+  "version": "2.4.0",
+  "description": "Comprehensive AI Security Maturity Model control objectives across Foundational, Structural, and Procedural domains.",
+  "domains": [
+    { "id": "Foundational", "name": "Foundational", "categories": ["GOV", "ORG", "IAM", "MON"] },
+    { "id": "Structural", "name": "Structural", "categories": ["INF", "MOD", "APP", "DAT"] },
+    { "id": "Procedural", "name": "Procedural", "categories": ["RSK", "DEV", "CMP", "IR"] }
+  ],
+  "categories": [
+    { "code": "GOV", "name": "Governance", "domain": "Foundational" },
+    { "code": "ORG", "name": "Organization Management", "domain": "Foundational" },
+    { "code": "IAM", "name": "Identity & Access Management", "domain": "Foundational" },
+    { "code": "MON", "name": "Security Monitoring", "domain": "Foundational" },
+    { "code": "INF", "name": "Infrastructure Security & Resilience", "domain": "Structural" },
+    { "code": "MOD", "name": "Model Security", "domain": "Structural" },
+    { "code": "APP", "name": "Application Security", "domain": "Structural" },
+    { "code": "DAT", "name": "Data Security", "domain": "Structural" },
+    { "code": "RSK", "name": "Risk Management", "domain": "Procedural" },
+    { "code": "DEV", "name": "Development & Supply Chain", "domain": "Procedural" },
+    { "code": "CMP", "name": "Compliance & Legal", "domain": "Procedural" },
+    { "code": "IR", "name": "Incident Response & Recovery", "domain": "Procedural" }
+  ],
+  "maturityLevels": [
+    { "level": 1, "name": "Level 1: Initial", "description": "Ad-hoc, uncoordinated, shadow AI adoption with unmanaged risk." },
+    { "level": 2, "name": "Level 2: Managed", "description": "Policies, baseline discovery, and basic guardrails established per team." },
+    { "level": 3, "name": "Level 3: Defined", "description": "Enterprise standard defined, centralized approval authority and SIEM telemetry." },
+    { "level": 4, "name": "Level 4: Quantitatively Managed", "description": "Runtime controls, deterministic boundaries, zero trust, and empirical evaluations." },
+    { "level": 5, "name": "Level 5: Optimizing", "description": "Continuous improvement, automated SOAR, policy-as-code, and self-healing resilience." }
+  ],
+  "stageGateThreshold": 0.85
+}

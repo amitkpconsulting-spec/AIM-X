@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AIM-X (AI Maturity Index) — CSA-AISMM 3.0 & CMMI Assessment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
+              mono: ['"Fira Code"', '"Geist Mono"', 'monospace'],
+              syne: ['Syne', 'Outfit', 'sans-serif'],
+            },
+            colors: {
+              'primary': 'var(--primary)',
+              'primary-foreground': 'var(--primary-foreground)',
+              'primary-hover': 'var(--accent-hover)',
+              'secondary': 'var(--secondary)',
+              'secondary-foreground': 'var(--secondary-foreground)',
+              'background': 'var(--background)',
+              'foreground': 'var(--foreground)',
+              'card': 'var(--card)',
+              'card-foreground': 'var(--card-foreground)',
+              'popover': 'var(--popover)',
+              'popover-foreground': 'var(--popover-foreground)',
+              'muted': 'var(--muted)',
+              'muted-foreground': 'var(--muted-foreground)',
+              'accent': 'var(--accent)',
+              'accent-foreground': 'var(--accent-foreground)',
+              'destructive': 'var(--destructive)',
+              'destructive-foreground': 'var(--destructive-foreground)',
+              'border': 'var(--border)',
+              'input': 'var(--input)',
+              'ring': 'var(--ring)',
+              'sidebar': 'var(--sidebar)',
+              'sidebar-foreground': 'var(--sidebar-foreground)',
+              'sidebar-primary': 'var(--sidebar-primary)',
+              'sidebar-primary-foreground': 'var(--sidebar-primary-foreground)',
+              'sidebar-accent': 'var(--sidebar-accent)',
+              'sidebar-accent-foreground': 'var(--sidebar-accent-foreground)',
+              'sidebar-border': 'var(--sidebar-border)',
+              'surface': 'var(--card)',
+              'text-primary': 'var(--foreground)',
+              'text-secondary': 'var(--muted-foreground)',
+            },
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Dedicated Print Stylesheet for High-Fidelity Paper Exports */
+      @media print {
+        /* 1. Page Configuration & Margins */
+        @page {
+          size: A4 portrait;
+          margin: 12mm 15mm;
+        }
+
+        /* 2. Color Calibration & Contrast */
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        html, body, #root, .dark, .dark body {
+          background: #ffffff !important;
+          background-color: #ffffff !important;
+          color: #0f172a !important;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif !important;
+          font-size: 10pt !important;
+          line-height: 1.45 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          width: 100% !important;
+          height: auto !important;
+          min-height: auto !important;
+          overflow: visible !important;
+        }
+
+        /* 3. Hide Unnecessary UI Elements (Navbars, Buttons, Toolbars, Footers, Switchers) */
+        nav,
+        header,
+        footer,
+        #main-navigation-header,
+        #global-nav-header,
+        #navigation-tabs-bar,
+        .theme-switcher,
+        .theme-switcher-container,
+        #theme-switcher,
+        button,
+        input,
+        select,
+        textarea,
+        .no-print,
+        .print-hidden,
+        .toast-notification,
+        .scroll-arrow-btn,
+        [role="tooltip"],
+        .tooltip-box,
+        #server-health-status-btn,
+        #export-json-btn,
+        #import-json-btn,
+        #generate-audit-report-btn,
+        #header-home-brand-btn,
+        #export-jspdf-btn,
+        #print-report-btn,
+        #download-html-report-btn,
+        #close-audit-report-btn,
+        .interactive-controls,
+        .action-btn,
+        .action-outline-btn {
+          display: none !important;
+        }
+
+        /* 4. Structural Containers & Cards */
+        .pane,
+        .bg-surface,
+        .bg-surface-card,
+        [class*="bg-slate-900"],
+        [class*="bg-slate-950"],
+        [class*="bg-[var(--surface)]"],
+        [class*="bg-[var(--surface-card)]"],
+        [class*="bg-[var(--bg)]"] {
+          background-color: #ffffff !important;
+          background: #ffffff !important;
+          border: 1px solid #cbd5e1 !important;
+          border-radius: 6px !important;
+          color: #0f172a !important;
+          box-shadow: none !important;
+          page-break-inside: avoid;
+          break-inside: avoid;
+          margin-bottom: 0.75rem !important;
+          padding: 0.75rem 1rem !important;
+        }
+
+        /* 5. Typography & Headings */
+        h1, h2, h3, h4, h5, h6 {
+          color: #0f172a !important;
+          background: none !important;
+          -webkit-text-fill-color: initial !important;
+          page-break-after: avoid;
+          break-after: avoid;
+          margin-top: 0.5rem !important;
+          margin-bottom: 0.25rem !important;
+        }
+
+        p, span, div, strong, td, th {
+          color: #0f172a !important;
+        }
+
+        .text-[var(--ink)],
+        .text-[var(--ink-muted)],
+        .text-slate-200,
+        .text-slate-300,
+        .text-slate-400,
+        .text-slate-500 {
+          color: #334155 !important;
+        }
+
+        .text-[var(--accent)],
+        .text-indigo-400,
+        .text-indigo-300 {
+          color: #3730a3 !important;
+          font-weight: bold !important;
+        }
+
+        /* 6. Status Badges & Indicators (Preserve Semantic Context on Paper) */
+        .badge,
+        .badge-console,
+        span[class*="rounded"] {
+          border: 1px solid #cbd5e1 !important;
+          background-color: #f8fafc !important;
+          color: #0f172a !important;
+          box-shadow: none !important;
+          display: inline-block !important;
+        }
+
+        .text-emerald-400,
+        .text-emerald-300,
+        .text-emerald-500,
+        [class*="text-emerald"] {
+          color: #15803d !important;
+          font-weight: 600 !important;
+        }
+
+        .text-amber-400,
+        .text-amber-300,
+        .text-amber-500,
+        [class*="text-amber"] {
+          color: #b45309 !important;
+          font-weight: 600 !important;
+        }
+
+        .text-rose-400,
+        .text-rose-300,
+        .text-rose-500,
+        .text-red-400,
+        [class*="text-rose"],
+        [class*="text-red"] {
+          color: #b91c1c !important;
+          font-weight: 600 !important;
+        }
+
+        /* 7. Tables Formatting & Multi-Page Pagination */
+        table {
+          width: 100% !important;
+          border-collapse: collapse !important;
+          page-break-inside: auto;
+          break-inside: auto;
+          font-size: 8pt !important;
+          margin: 0.5rem 0 !important;
+        }
+
+        thead {
+          display: table-header-group !important;
+          background-color: #f1f5f9 !important;
+        }
+
+        tr {
+          page-break-inside: avoid;
+          break-inside: avoid;
+          page-break-after: auto;
+        }
+
+        th {
+          background-color: #f1f5f9 !important;
+          color: #0f172a !important;
+          font-weight: 700 !important;
+          border: 1px solid #cbd5e1 !important;
+          padding: 5px 8px !important;
+          text-align: left !important;
+        }
+
+        td {
+          border: 1px solid #cbd5e1 !important;
+          padding: 5px 8px !important;
+          color: #1e293b !important;
+          background-color: #ffffff !important;
+        }
+
+        tbody tr:nth-child(even) td {
+          background-color: #f8fafc !important;
+        }
+
+        /* 8. Recharts & Visualizers (Radar, Risk, Heatmap, Roadmap) */
+        .recharts-responsive-container,
+        .recharts-wrapper,
+        .recharts-surface,
+        svg {
+          max-width: 100% !important;
+          overflow: visible !important;
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+
+        .recharts-text,
+        .recharts-polar-angle-axis-tick-value,
+        .recharts-legend-item-text,
+        .recharts-cartesian-axis-tick-value {
+          fill: #0f172a !important;
+          color: #0f172a !important;
+          font-size: 8pt !important;
+          font-weight: 500 !important;
+        }
+
+        .recharts-polar-grid-angle line,
+        .recharts-polar-grid-concentric path,
+        .recharts-cartesian-grid line {
+          stroke: #cbd5e1 !important;
+        }
+
+        /* 9. Standalone Audit Report Modal Flattening for Print */
+        #audit-report-modal-backdrop {
+          position: static !important;
+          background: transparent !important;
+          background-color: transparent !important;
+          backdrop-filter: none !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          display: block !important;
+          overflow: visible !important;
+          z-index: auto !important;
+        }
+
+        #audit-report-modal-content {
+          max-width: 100% !important;
+          width: 100% !important;
+          max-height: none !important;
+          height: auto !important;
+          border: none !important;
+          box-shadow: none !important;
+          overflow: visible !important;
+          background: transparent !important;
+        }
+
+        #printable-audit-report {
+          padding: 0 !important;
+          overflow: visible !important;
+          max-height: none !important;
+          height: auto !important;
+        }
+
+        .report-page,
+        .print-page {
+          page-break-after: always !important;
+          break-after: page !important;
+          page-break-inside: avoid !important;
+          break-inside: avoid !important;
+          margin-bottom: 0 !important;
+          border: none !important;
+          box-shadow: none !important;
+          padding: 10px 0 !important;
+          width: 100% !important;
+        }
+
+        .report-page:last-child,
+        .print-page:last-child {
+          page-break-after: auto !important;
+          break-after: auto !important;
+        }
+
+        /* 10. Links & Code Blocks */
+        a {
+          color: #0f172a !important;
+          text-decoration: none !important;
+        }
+
+        code, pre {
+          background-color: #f1f5f9 !important;
+          color: #0f172a !important;
+          border: 1px solid #e2e8f0 !important;
+          padding: 1px 3px !important;
+          border-radius: 3px !important;
+          font-size: 7.5pt !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.3.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-background text-text-primary">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

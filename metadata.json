@@ -1,0 +1,8 @@
+{
+  "name": "AI Governance TOOL ",
+  "description": "A self-assessment application to gauge an organization\u0027s AI security maturity based on the NIST Cybersecurity Framework. It visualizes the results in a radar chart, helping organizations understand their strengths and weaknesses in introducing AI securely.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

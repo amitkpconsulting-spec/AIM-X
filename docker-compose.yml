@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  aismm-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aismm-compliance-platform
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATABASE_PATH=/app/data/aismm.sqlite
+    volumes:
+      # Persist SQLite database and uploaded evidence
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
